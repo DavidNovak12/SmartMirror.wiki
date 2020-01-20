@@ -59,7 +59,8 @@ sudo nano config.js -> testreszabás
 https://github.com/MichMich/MagicMirror/tree/master/modules/default/clock
 Egy modul kódját letöltöttük, majd később módosítottuk:
 
-module: "clock",
+{
+			module: "clock",
 			position: "top_left",
 			config: {
 				displaySeconds: true,
@@ -68,13 +69,15 @@ module: "clock",
 				showDate: true,
 				showWeek: true,
 				displayType: "both",
-				timezone: "Europe/Budapest|CET CEST|-10 -20|0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010|-2aFe0 11d0 1iO0 11A0 1ip0 17b0 1op0 1tb0 Q2m0 3Ne0 WM0 1fA0 1cM0 1cM0 1oJ0 1dc0 1030 1fA0 1cM0 1cM0 1cM0 1cM0 1fA0 1a00 1iM0 1fA0 8Ha0 Rb0 1wN0 Rb0 1BB0 Lz0 1C20 LB0 SNX0 1a10 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1fA0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1fA0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1fA0 1o00 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00|17e5"
-
-
+				timezone: "Europe/Budapest|CET CEST|-10 -20|0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010|-2aFe0 11d0 1iO0 11A0 1ip0 17b0 1op0 1tb0 Q2m0 3Ne0 WM0 1fA0 1cM0 1cM0 1oJ0 1dc0 1030 1fA0 1cM0 1cM0 1cM0 1cM0 1fA0 1a00 1iM0 1fA0 8Ha0 Rb0 1wN0 Rb0 1BB0 Lz0 1C20 LB0 SNX0 1a10 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1fA0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1fA0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1cM0 1fA0 1o00 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00 11A0 1qM0 WM0 1qM0 WM0 1qM0 WM0 1qM0 11A0 1o00 11A0 1o00|17e5",
+			}
+		},
 
 https://github.com/moment/moment-timezone/blob/develop/data/packed/latest.json
 timezone-t itt kerestük ki.
 12-es formátumú digitális, analóg órát, illetve a dátumot jeleníti meg.
+
+
 
 https://github.com/MichMich/MagicMirror/tree/master/modules/default/currentweather
 A kód szerkesztése problémamentesen ment, de a helyszín megadással voltak gondok
@@ -87,6 +90,37 @@ https://github.com/MichMich/MagicMirror/tree/master/m
 https://github.com/MichMich/MagicMirror/tree/master/modules/default/weatherforecast
 az időjárás előrejelzés ugyanarról az oldalról van, szintén API key kellett, szintén város, szintén kódot módosítottunk
 
+{
+			module: "currentweather",
+			position: "top_right",
+			config: {
+				location: "Nove Zamky, SK",
+				appid: "3f11441eea323e3a024a64fd8de8d4d7",
+				degreeLabel: true,
+				showPeriod: true,
+				showPeriodUpper: true,
+				showWindDirection: true,
+				showHumidity: true,
+				showFeelsLike: true,
+				useKMPHwind: true,
+				useLocationAsHeader: true
+			}
+		},
+		{
+			module: "weatherforecast",
+			position: "top_right",
+			config: {
+				location: "Nove Zamky, SK",
+				appid: "3f11441eea323e3a024a64fd8de8d4d7",
+				maxNumberOfDays: 7,
+				fade: true,
+				appendLocationNameToHeader: false,
+				scale: true
+			}
+		},
+
+
+
 https://github.com/MichMich/MagicMirror/tree/master/modules/default/compliments
 alapértelmezetten az alsó ⅓-ad tetejére ajánlja, de az nagyon bele lógna a fejbe, szóval “top_bar” (a képernyő tetejére) helyeztük, viszont ezzel a css-t is át kell alakítani, mivel szövegeknél amelyek 2 sorosak letolja a többi modult
 cd MagicMirror/modules/default/compliments
@@ -96,9 +130,17 @@ cd MagicMirror/css
 sudo nano main.css
 a szövegre vonatkozó font-size: 50px, a line-height: 50px és a letter-spacing: -2 lett
 
+{
+			module: "compliments",
+			position: "top_bar",
+		},
+
+
+
 https://github.com/MichMich/MagicMirror/tree/master/modules/default/newsfeed
 
-module: "newsfeed",
+{
+			module: "newsfeed",
 			position: "bottom_center",
 			config: {
 				showSourceTitle: true,
@@ -109,15 +151,31 @@ module: "newsfeed",
 				animationSpeed: 3000,
 				feeds: [
 					{
-						title: "ORIGO techbÃ¡zis",
+						title: "ORIGO techbázis",
 						url: "http://origo.hu/contentpartner/rss/techbazis/origo.xml",
 					},
+				]
+			}
+		},
 
 googleben kerestük ki az origo techbázis rss linkjét
+
+
 
 cd MagicMirror/modules
 git clone https://github.com/nischi/MMM-News-QR.git
 newsfeed QR kód, gyorsabb elérésért
+
+{
+			module: "MMM-News-QR",
+			position: "bottom_right",
+			config: {
+				imageSize: 120,
+				animationSpeed: 3000,
+			}
+		},
+
+
 
 Lehetséges fejlesztések:
 Hangvezérlés(fejlesztés alatt áll)
