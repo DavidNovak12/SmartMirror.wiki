@@ -83,6 +83,99 @@ majd regisztrálni kellett hogy legyen egy free licensünk amihez tartozott egy 
 majd ezt appid: “...” -ba beírtuk és megfelelően működött
 https://github.com/MichMich/MagicMirror/tree/master/m
 
+https://github.com/MichMich/MagicMirror/tree/master/modules/default/weatherforecast
+az időjárás előrejelzés ugyanarról az oldalról van, szintén API key kellett, szintén város, szintén kódot módosítottunk
+
+https://github.com/MichMich/MagicMirror/tree/master/modules/default/compliments
+alapértelmezetten az alsó ⅓-ad tetejére ajánlja, de az nagyon bele lógna a fejbe, szóval “top_bar” (a képernyő tetejére) helyeztük, viszont ezzel a css-t is át kell alakítani, mivel szövegeknél amelyek 2 sorosak letolja a többi modult
+cd MagicMirror/modules/default/compliments
+sudo nano compliments.js
+Ebben a fájlban kellett átírni a szövegeket 
+cd MagicMirror/css
+sudo nano main.css
+a szövegre vonatkozó font-size: 50px, a line-height: 50px és a letter-spacing: -2 lett
+
+https://github.com/MichMich/MagicMirror/tree/master/modules/default/newsfeed
+
+module: "newsfeed",
+			position: "bottom_center",
+			config: {
+				showSourceTitle: true,
+				showPublishDate: true,
+				showDescription: true,
+				reloadInterval: 300000,
+				updateInterval: 20000,
+				animationSpeed: 3000,
+				feeds: [
+					{
+						title: "ORIGO techbÃ¡zis",
+						url: "http://origo.hu/contentpartner/rss/techbazis/origo.xml",
+					},
+
+googleben kerestük ki az origo techbázis rss linkjét
+
+cd MagicMirror/modules
+git clone https://github.com/nischi/MMM-News-QR.git
+newsfeed QR kód, gyorsabb elérésért
+
+Lehetséges fejlesztések:
+Hangvezérlés(fejlesztés alatt áll)
+
+https://github.com/alexyak/voicecontrol
+git clone https://github.com/alexyak/voicecontrol.git
+következőként a saját hangfelismerőnket hoztuk létre:
+https://snowboy.kitt.ai/
+regisztráltunk, felvette a hangunkat, majd elkészített egy fájlt(ez a pmdl kiterjesztésű fájl)
+letöltöttük és a MagicMirror mappába helyeztük
+configba beleírtuk az üzenetekre figyelő kódrészt
+
+	module: "voicecontrol",
+			position: "bottom_left",
+			config: {
+				models: [
+					{
+						keyword: "Room_Lights_On",
+						description: "Room Lights On.",
+						file: "Room_Lights_On.pmdl",
+						message: "ROOM_LIGHTS_ON"
+					},
+					{
+						keyword: "Room_Lights_Off",
+						description: "Room Lights Off",
+						file: "Room_Lights_Off.pmdl",
+						message: "ROOM_LIGHTS_OFF"
+					},
+					]
+				},
+			notificationReceived: function(notification, payload, sender) {
+				if (notification === "ROOM_LIGHTS_ON") {
+					console.log("gpio mode 0 out");
+				}
+
+https://raspberrypi.stackexchange.com/questions/28689/is-it-possible-to-make-javascript-interact-with-the-gpio-pins
+https://www.npmjs.com/package/pi-gpio
+npm install pi-gpio
+
+A relével való kommunikáció egyelőre megoldatlan probléma.
+
+Jövőbeli fejlesztések:
+https://github.com/paviro/MMM-PIR-Sensor
+mozgásérzékelő
+https://github.com/sebastianhodapp/MMM-IndoorTemp
+szoba hőmérséklet
+https://github.com/TeraTech/MMM-WiFiPassword
+wifi jelszó (QR kód is), csak kérésre
+https://github.com/darickc/MMM-BackgroundSlideshow
+hattérkép slideshow
+https://github.com/joanaz/MMM-MirrorMirrorOnTheWall
+modulok elrejtése/előhívása
+
+
+
+
+
+
+
 
 
 
