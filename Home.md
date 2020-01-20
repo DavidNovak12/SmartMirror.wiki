@@ -1,4 +1,5 @@
 Welcome to the SmartMirror wiki!
+![](http://www.kepfeltoltes.eu/view.php?filename=2382020_01_20_003047_1080.png)
 
 Szükséges hardware:
 raspberry pi + micro sd kártya
